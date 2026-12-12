@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лилия Кованова — Маркетинг и бренд-стратегия</title>
+    <meta name="description" content="Лилия Кованова — маркетинг и бренд-стратегия для малого и среднего бизнеса. Нахожу ценность, формирую смыслы, выстраиваю стратегию на основе анализа.">
+    <style>
+        @import url('https://googleapis.com');
+
+        :root {
+            --bg-travertine: #F3EFEA;
+            --surface-ivory: #FAF8F5;
+            --text-espresso: #231B17;
+            --text-charcoal: #3A3634;
+            --text-taupe: #6E6259;
+            --border-taupe: #D6CEC2;
+            --accent-champagne: #A68963;
+        }
+        html { scroll-behavior: smooth; }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background-color: var(--bg-travertine);
+            color: var(--text-espresso);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-weight: 300;
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
+        }
+        .container { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+        header {
+            padding: 28px 0;
+            border-bottom: 1px solid var(--border-taupe);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 24px;
+            position: sticky;
+            top: 0;
+            background-color: rgba(243, 239, 234, 0.96);
+            backdrop-filter: blur(6px);
+            z-index: 100;
+        }
+        .brand-name {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 20px;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            text-decoration: none;
+            color: var(--text-espresso);
+        }
+        nav { display: flex; gap: 24px; flex-wrap: wrap; }
+        nav a {
+            text-decoration: none;
+            color: var(--text-taupe);
+            font-size: 12.5px;
+            font-weight: 400;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            transition: color 0.2s;
+        }
+        nav a:hover { color: var(--text-espresso); }
+        .hero {
+            padding: 88px 0 64px;
+            border-bottom: 1px solid var(--border-taupe);
+            min-height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .hero-tag {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.16em;
+            color: var(--accent-champagne);
+            font-weight: 500;
+            margin-bottom: 20px;
+        }
+        .hero-kicker {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-espresso);
+            font-weight: 400;
+            margin-bottom: 14px;
+        }
+        h1 {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: clamp(36px, 5.2vw, 58px);
+            font-weight: 500;
+            line-height: 1.1;
+            letter-spacing: -0.01em;
+            margin-bottom: 24px;
+            max-width: 840px;
+            color: var(--text-espresso);
+        }
+        .hero-subtitle { font-size: 17px; color: var(--text-charcoal); max-width: 660px; margin-bottom: 16px; }
+        .hero-note { font-size: 15px; color: var(--text-taupe); font-weight: 400; max-width: 640px; margin-bottom: 40px; }
+        .btn-primary {
+            display: inline-block;
+            background-color: var(--text-espresso);
+            color: var(--surface-ivory);
+            text-decoration: none;
+            padding: 16px 36px;
+            font-size: 13px;
+            font-weight: 400;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            border: 1px solid var(--text-espresso);
+            transition: background-color 0.25s, color 0.25s;
+        }
+        .btn-primary:hover { background-color: transparent; color: var(--text-espresso); }
+        .scroll-hint {
+            margin-top: 56px;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.16em;
+            color: var(--text-taupe);
+            text-decoration: none;
+            display: inline-block;
+        }
+        section { padding: 80px 0; border-bottom: 1px solid var(--border-taupe); scroll-margin-top: 76px; }
+        .section-meta {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            color: var(--text-taupe);
+            margin-bottom: 32px;
+        }
+        .section-num { color: var(--accent-champagne); font-weight: 500; }
+        h2 {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: clamp(30px, 4vw, 40px);
+            font-weight: 500;
+            line-height: 1.18;
+            margin-bottom: 24px;
+            color: var(--text-espresso);
+        }
+        p { margin-bottom: 18px; font-size: 15.5px; color: var(--text-charcoal); }
+        p:last-child { margin-bottom: 0; }
+        .about-grid { display: grid; grid-template-columns: 270px 1fr; gap: 48px; align-items: start; }
+        .about-photo {
+            width: 100%;
+            aspect-ratio: 3 / 4;
+            object-fit: cover;
+            background-color: #E6DFD5;
+            border: 1px solid var(--border-taupe);
+            display: block;
+        }
+        .principle-quote {
+            margin-top: 24px;
+            padding-left: 20px;
+            border-left: 2px solid var(--accent-champagne);
+            font-size: 15.5px;
+            font-weight: 400;
+            color: var(--text-espresso);
+        }
+        .services-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+        .service-card {
+            background-color: var(--surface-ivory);
+            border: 1px solid var(--border-taupe);
+            padding: 32px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .service-card-num { font-size: 12px; letter-spacing: 0.1em; color: var(--accent-champagne); font-weight: 500; margin-bottom: 10px; }
+        .service-card h3 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 26px; font-weight: 600; line-height: 1.2; margin-bottom: 14px; color: var(--text-espresso); }
+        .service-card p { font-size: 14.5px; color: var(--text-charcoal); margin-bottom: 14px; }
+        .service-result { font-size: 14px; color: var(--text-espresso); margin-bottom: 24px; }
+        .service-result strong { font-weight: 500; }
+        .service-footer {
+            padding-top: 16px;
+            border-top: 1px solid var(--border-taupe);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13.5px;
+            font-weight: 500;
+            color: var(--text-espresso);
+        }
+        .service-duration { color: var(--text-taupe); font-weight: 400; }
+        .case-card { background-color: var(--surface-ivory); border: 1px solid var(--border-taupe); padding: 40px; }
+        .case-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 16px;
+            padding-bottom: 24px;
+            margin-bottom: 28px;
+            border-bottom: 1px solid var(--border-taupe);
+        }
+        .case-title { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 30px; font-weight: 600; color: var(--text-espresso); }
+        .case-metric {
+            font-size: 13px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            padding: 6px 14px;
+            border: 1px solid var(--accent-champagne);
+            color: var(--text-espresso);
+            background-color: var(--bg-travertine);
+        }
+        .case-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-bottom: 28px; }
+        .case-col-title { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent-champagne); margin-bottom: 10px; font-weight: 500; }
+        .case-col p { font-size: 14.5px; color: var(--text-charcoal); }
+        .case-takeaway { padding-top: 24px; border-top: 1px solid var(--border-taupe); }
+        .case-takeaway p { font-size: 14.5px; color: var(--text-charcoal); }
+        .case-takeaway strong { color: var(--text-espresso); font-weight: 500; }
+        .cred-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+        .cred-box { background-color: var(--surface-ivory); border: 1px solid var(--border-taupe); padding: 28px; }
+        .cred-label { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent-champagne); font-weight: 500; margin-bottom: 10px; }
+        .cred-value { font-size: 15px; font-weight: 300; color: var(--text-charcoal); line-height: 1.6; }
+        .contact-section { border-bottom: none; padding-bottom: 96px; }
+        .contact-box { max-width: 640px; }
+        .contact-links { margin-top: 36px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; }
+        .email-link { font-size: 15px; color: var(--text-espresso); text-decoration: none; border-bottom: 1px solid var(--text-espresso); padding-bottom: 3px; font-weight: 400; }
+        .email-link:hover { opacity: 0.65; }
+        footer {
+            padding: 32px 0;
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ИМЯ ФАМИЛИЯ — Маркетинг и бренд-стратегия</title>
+    <meta name="description" content="ИМЯ ФАМИЛИЯ — маркетинг и бренд-стратегия для малого и среднего бизнеса. Нахожу ценность, формирую смыслы, выстраиваю стратегию на основе анализа.">
+    <style>
+        @import url('https://googleapis.com');
+
+        :root {
+            --bg-travertine: #F3EFEA;
+            --surface-ivory: #FAF8F5;
+            --text-espresso: #231B17;
+            --text-charcoal: #3A3634;
+            --text-taupe: #6E6259;
+            --border-taupe: #D6CEC2;
+            --accent-champagne: #A68963;
+        }
+        html { scroll-behavior: smooth; }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background-color: var(--bg-travertine);
+            color: var(--text-espresso);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-weight: 300;
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
+        }
+        .container { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+        header {
+            padding: 28px 0;
+            border-bottom: 1px solid var(--border-taupe);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 24px;
+            position: sticky;
+            top: 0;
+            background-color: rgba(243, 239, 234, 0.96);
+            backdrop-filter: blur(6px);
+            z-index: 100;
+        }
+        .brand-name {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 20px;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            text-decoration: none;
+            color: var(--text-espresso);
+        }
+        nav { display: flex; gap: 24px; flex-wrap: wrap; }
+        nav a {
+            text-decoration: none;
+            color: var(--text-taupe);
+            font-size: 12.5px;
+            font-weight: 400;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            transition: color 0.2s;
+        }
+        nav a:hover { color: var(--text-espresso); }
+        .hero {
+            padding: 88px 0 64px;
+            border-bottom: 1px solid var(--border-taupe);
+            min-height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .hero-tag {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.16em;
+            color: var(--accent-champagne);
+            font-weight: 500;
+            margin-bottom: 20px;
+        }
+        .hero-kicker {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-espresso);
+            font-weight: 400;
+            margin-bottom: 14px;
+        }
+        h1 {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: clamp(36px, 5.2vw, 58px);
+            font-weight: 500;
+            line-height: 1.1;
+            letter-spacing: -0.01em;
+            margin-bottom: 24px;
+            max-width: 840px;
+            color: var(--text-espresso);
+        }
+        .hero-subtitle { font-size: 17px; color: var(--text-charcoal); max-width: 660px; margin-bottom: 16px; }
+        .hero-note { font-size: 15px; color: var(--text-taupe); font-weight: 400; max-width: 640px; margin-bottom: 40px; }
+        .btn-primary {
+            display: inline-block;
+            background-color: var(--text-espresso);
+            color: var(--surface-ivory);
+            text-decoration: none;
+            padding: 16px 36px;
+            font-size: 13px;
+            font-weight: 400;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            border: 1px solid var(--text-espresso);
+            transition: background-color 0.25s, color 0.25s;
+        }
+        .btn-primary:hover { background-color: transparent; color: var(--text-espresso); }
+        .scroll-hint {
+            margin-top: 56px;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.16em;
+            color: var(--text-taupe);
+            text-decoration: none;
+            display: inline-block;
+        }
+        section { padding: 80px 0; border-bottom: 1px solid var(--border-taupe); scroll-margin-top: 76px; }
+        .section-meta {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            color: var(--text-taupe);
+            margin-bottom: 32px;
+        }
+        .section-num { color: var(--accent-champagne); font-weight: 500; }
+        h2 {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: clamp(30px, 4vw, 40px);
+            font-weight: 500;
+            line-height: 1.18;
+            margin-bottom: 24px;
+            color: var(--text-espresso);
+        }
+        p { margin-bottom: 18px; font-size: 15.5px; color: var(--text-charcoal); }
+        p:last-child { margin-bottom: 0; }
+        .about-grid { display: grid; grid-template-columns: 270px 1fr; gap: 48px; align-items: start; }
+        .about-photo {
+            width: 100%;
+            aspect-ratio: 3 / 4;
+            object-fit: cover;
+            background-color: #E6DFD5;
+            border: 1px solid var(--border-taupe);
+            display: block;
+        }
+        .principle-quote {
+            margin-top: 24px;
+            padding-left: 20px;
+            border-left: 2px solid var(--accent-champagne);
+            font-size: 15.5px;
+            font-weight: 400;
+            color: var(--text-espresso);
+        }
+        .services-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+        .service-card {
+            background-color: var(--surface-ivory);
+            border: 1px solid var(--border-taupe);
+            padding: 32px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .service-card-num { font-size: 12px; letter-spacing: 0.1em; color: var(--accent-champagne); font-weight: 500; margin-bottom: 10px; }
+        .service-card h3 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 26px; font-weight: 600; line-height: 1.2; margin-bottom: 14px; color: var(--text-espresso); }
+        .service-card p { font-size: 14.5px; color: var(--text-charcoal); margin-bottom: 14px; }
+        .service-result { font-size: 14px; color: var(--text-espresso); margin-bottom: 24px; }
+        .service-result strong { font-weight: 500; }
+        .service-footer {
+            padding-top: 16px;
+            border-top: 1px solid var(--border-taupe);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13.5px;
+            font-weight: 500;
+            color: var(--text-espresso);
+        }
+        .service-duration { color: var(--text-taupe); font-weight: 400; }
+        .case-card { background-color: var(--surface-ivory); border: 1px solid var(--border-taupe); padding: 40px; }
+        .case-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 16px;
+            padding-bottom: 24px;
+            margin-bottom: 28px;
+            border-bottom: 1px solid var(--border-taupe);
+        }
+        .case-title { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 30px; font-weight: 600; color: var(--text-espresso); }
+        .case-metric {
+            font-size: 13px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            padding: 6px 14px;
+            border: 1px solid var(--accent-champagne);
+            color: var(--text-espresso);
+            background-color: var(--bg-travertine);
+        }
+        .case-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-bottom: 28px; }
+        .case-col-title { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent-champagne); margin-bottom: 10px; font-weight: 500; }
+        .case-col p { font-size: 14.5px; color: var(--text-charcoal); }
+        .case-takeaway { padding-top: 24px; border-top: 1px solid var(--border-taupe); }
+        .case-takeaway p { font-size: 14.5px; color: var(--text-charcoal); }
+        .case-takeaway strong { color: var(--text-espresso); font-weight: 500; }
+        .cred-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+        .cred-box { background-color: var(--surface-ivory); border: 1px solid var(--border-taupe); padding: 28px; }
+        .cred-label { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent-champagne); font-weight: 500; margin-bottom: 10px; }
+        .cred-value { font-size: 15px; font-weight: 300; color: var(--text-charcoal); line-height: 1.6; }
+        .contact-section { border-bottom: none; padding-bottom: 96px; }
+        .contact-box { max-width: 640px; }
+        .contact-links { margin-top: 36px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; }
+        .email-link { font-size: 15px; color: var(--text-espresso); text-decoration: none; border-bottom: 1px solid var(--text-espresso); padding-bottom: 3px; font-weight: 400; }
+        .email-link:hover { opacity: 0.65; }
+        footer {
+            padding: 32px 0;
+```html
+<body id="top">
+    <div class="container">
+        <header>
+            <a href="#top" class="brand-name">Лилия Кованова</a>
+            <nav>
+                <a href="#about">Обо мне</a>
+                <a href="#services">Услуги</a>
+                <a href="#case">Кейс</a>
+                <a href="#experience">Опыт</a>
+                <a href="#contacts">Контакты</a>
+            </nav>
+        </header>
+
+        <main>
+            <div class="hero">
+                <div>
+                    <div class="hero-tag">Маркетинг · Стратегия · Брендинг</div>
+                    <div class="hero-kicker">Маркетинг и бренд-стратегия для малого и среднего бизнеса</div>
+                    <h1>Нахожу ценность. Формирую смыслы. Выстраиваю стратегию.</h1>
+                    <p class="hero-subtitle">
+                        Помогаю увидеть реальную ценность бизнеса, найти точки роста и превратить их в сильное позиционирование и понятную стратегию развития.
+                    </p>
+                    <p class="hero-note">
+                        Без копирования конкурентов, погони за каждым трендом и маркетинговой активности ради красивых отчётов.
+                    </p>
+                    <a href="#contacts" class="btn-primary">Обсудить проект ↗</a>
+                </div>
+                <a href="#about" class="scroll-hint">Прокрутите вниз ↓</a>
+            </div>
+
+            <section id="about">
+                <div class="section-meta">
+                    <span class="section-num">01</span>
+                    <span>Обо мне · Подход к работе</span>
+                </div>
+                <div class="about-grid">
+                    <img src="photo.jpg" alt="Лилия Кованова" class="about-photo">
+                    <div>
+                        <h2>Смотрю на бизнес глазами аналитика, филолога и эстета</h2>
+                        <p>
+                            Работа начинается не с публикаций, логотипа или рекламного кабинета — а с глубокого понимания бизнеса. Я изучаю продукт, рынок, конкурентов и поведение покупателя: почему выбирают именно это решение, что влияет на покупку и какие потребности ещё предстоит раскрыть.
+                        </p>
+                        <p>
+                            Я люблю филигранную точность: когда каждый ход просчитан заранее, коммуникация попадает в тон аудитории, а цифры подтверждают логику решений. Тренды тоже могут работать на бренд — если помогают решать задачи бизнеса, а не заставляют терять индивидуальность ради охватов.
+                        </p>
+                        <div class="principle-quote">
+                            Мой принцип: сначала понять бизнес и его покупателя, затем найти сильное решение на основе анализа — и только после этого выбирать инструменты продвижения.
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="services">
+                <div class="section-meta">
+                    <span class="section-num">02</span>
+                    <span>Услуги · Форматы работы</span>
+                </div>
+                <h2>Чем могу быть полезна</h2>
+                <div class="services-grid">
+                    <div class="service-card">
+                        <div>
+                            <div class="service-card-num">01</div>
+                            <h3>Стратегическая консультация</h3>
+                            <p>Разбор текущей ситуации в бизнесе и маркетинге: диагностика продукта, позиционирования и воронки. Определяем узкие места, точки роста и приоритетные направления работы.</p>
+                            <div class="service-result"><strong>Результат:</strong> ясность в текущих ошибках и пошаговый план приоритетных действий.</div>
+                        </div>
+                        <div class="service-footer">
+                            <span class="service-duration">90 минут + резюме</span>
+                            <span>от 20 000 ₽</span>
+                        </div>
+                    </div>
+
+                    <div class="service-card">
+                        <div>
+                            <div class="service-card-num">02</div>
+                            <h3>Маркетинговая стратегия</h3>
+                            <p>Исследование рынка, конкурентов и спроса; анализ продукта и ценовой логики; определение целевых сегментов, точек роста, каналов продвижения и маркетинговых задач.</p>
+                            <div class="service-result"><strong>Результат:</strong> системный план привлечения клиентов и роста продаж на 6–12 месяцев.</div>
+                        </div>
+                        <div class="service-footer">
+                            <span class="service-duration">3–4 недели</span>
+                            <span>от 100 000 ₽</span>
+                        </div>
+                    </div>
+
+                    <div class="service-card">
+                        <div>
+                            <div class="service-card-num">03</div>
+                            <h3>Бренд-стратегия</h3>
+                            <p>Поиск подлинной ценности, позиционирование, ценностное предложение, платформа бренда, большая идея, характер коммуникации и направление для визуальной идентичности.</p>
+                            <div class="service-result"><strong>Результат:</strong> целостная платформа бренда и смысловая база для сайта, контента и дизайна.</div>
+                        </div>
+                        <div class="service-footer">
+                            <span class="service-duration">3–4 недели</span>
+                            <span>от 100 000 ₽</span>
+                        </div>
+                    </div>
+
+                    <div class="service-card">
+                        <div>
+                            <div class="service-card-num">04</div>
+                            <h3>Стратегическое сопровождение</h3>
+                            <p>Помогаю внедрять стратегию вместе с дизайнерами, специалистами по рекламе и другими подрядчиками: ставлю задачи, оцениваю решения и удерживаю единый курс.</p>
+                            <div class="service-result"><strong>Результат:</strong> реализация стратегии без потери смыслов и слива бюджета на разрозненные тесты.</div>
+                        </div>
+                        <div class="service-footer">
+                            <span class="service-duration">Ежемесячно</span>
+                            <span>от 80 000 ₽ / мес</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="case">
+                <div class="section-meta">
+                    <span class="section-num">03</span>
+                    <span>Кейс · Пример решения задачи</span>
+                </div>
+                <div class="case-card">
+                    <div class="case-header">
+                        <h2 class="case-title" style="margin-bottom: 0;">Массажный центр</h2>
+                        <div class="case-metric">Загрузка выросла до 90%</div>
+                    </div>
+                    <div class="case-grid">
+                        <div class="case-col">
+                            <div class="case-col-title">Задача</div>
+                            <p>Заполнить расписание специалистов при ограниченном рекламном бюджете и уйти от зависимости от разовых скидок.</p>
+                        </div>
+                        <div class="case-col">
+                            <div class="case-col-title">Решение</div>
+                            <p>Проведён анализ потребностей аудитории, пересмотрена продуктовая матрица и ценовая логика программ. Выстроена многоканальная система привлечения: ведение и упаковка соцсетей, работа с геосервисами и профильными площадками (Яндекс, ПроДокторов), интеграции с локальными блогерами, а также выход в корпоративный сегмент (программы оздоровления сотрудников для компаний).</p>
+                        </div>
+                        <div class="case-col">
+                            <div class="case-col-title">Результат</div>
+                            <p>Пересборка продуктового предложения, ценовой логики и подключение целевых каналов позволили вывести общую загрузку центра на уровень 90%.</p>
+                        </div>
+                    </div>
+                    <div class="case-takeaway">
+                        <div class="case-col-title">Управленческий вывод</div>
+                        <p>Дальнейший рост проекта упирался в повторные визиты (LTV) и качество клиентского сервиса внутри центра. Поскольку привлечение нового клиента в сфере услуг обходится в среднем в 5 раз дороже удержания текущего, без работы над сервисом маркетинг превращается в постоянную закупку первичного трафика. Когда стало ясно, что собственник не готов менять внутренний сервис, проект был завершён — этот опыт подтвердил мой принцип: <strong>маркетинг работает в полную силу только в связке с продуктом и сервисом.</strong></p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="experience">
+                <div class="section-meta">
+                    <span class="section-num">04</span>
+                    <span>Опыт и подтверждения компетенций</span>
+                </div>
+                <h2>Коммерческий фундамент и насмотренность</h2>
+                <div class="cred-grid">
+                    <div class="cred-box">
+                        <div class="cred-label">Коммерческая база</div>
+                        <div class="cred-value">Более 20 лет в работе с клиентами, коммерческих продажах, сервисе и управлении (опыт взаимодействия в сегментах B2C, B2B и B2G), а также собственный предпринимательский опыт — запуск и развитие интернет-магазина обуви.</div>
+                    </div>
+                    <div class="cred-box">
+                              <div class="contact-links">
+                        <a href="https://t.me/lil_kovanova" target="_blank" class="btn-primary">Написать в Telegram ↗</a>
+                        <a href="mailto:lil-kovanova@yandex.ru" class="email-link">lil-kovanova@yandex.ru</a>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <div>© 2026 *Лилия Кованова* · Маркетинг • Стратегия • Брендинг</div>
+            <div>Сайт-портфолио</div>
+        </footer>
+    </div>
+</body>
+</html>
+
